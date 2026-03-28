@@ -54,6 +54,16 @@
 </style>
 </head>
 <body>
+  <!-- Force full-page navigation — Bun's dev server client can interfere with SPA-style link clicks -->
+  <script>
+    document.addEventListener('click', function(e) {
+      var a = e.target.closest('a[href]');
+      if (a && a.href && !a.target && a.origin === location.origin) {
+        e.preventDefault();
+        window.location.href = a.href;
+      }
+    });
+  </script>
   <main class="page">
     <p class="eyebrow">
       <a href="https://github.com/chenglou/pretext" target="_blank">@chenglou/pretext</a>
