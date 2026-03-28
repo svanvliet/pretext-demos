@@ -820,6 +820,23 @@ Step 7: Test end-to-end, fix integration issues
 
 ---
 
+## Testing Strategy
+
+Tests are written alongside each module to validate early and often. Run with `bun test`.
+
+| Module | Test File | What's Tested |
+|--------|-----------|---------------|
+| `core/parser.ts` | `tests/editor/parser.test.ts` | Markdown → DocNode[] for all block/inline types, edge cases |
+| `core/serializer.ts` | `tests/editor/serializer.test.ts` | DocNode[] → Markdown round-trip fidelity |
+| `core/model.ts` | `tests/editor/model.test.ts` | insert/delete/split/merge ops, inline formatting toggles |
+| `core/history.ts` | `tests/editor/history.test.ts` | Undo/redo push/pop, grouping within timeout |
+| `core/state.ts` | `tests/editor/state.test.ts` | Command dispatch, event emission, markdown get/set |
+| Round-trip | `tests/editor/roundtrip.test.ts` | parse → serialize → parse produces identical AST |
+
+Tests for rendering/UI modules are skipped (DOM-dependent, visual verification). Core logic is fully tested.
+
+---
+
 ## Risk Assessment
 
 | Risk | Severity | Mitigation |
