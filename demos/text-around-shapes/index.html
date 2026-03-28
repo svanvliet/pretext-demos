@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Text Around Shapes · Pretext Demos</title>
+<link rel="stylesheet" href="../../shared/styles.css">
+<style>
+  .canvas-wrap {
+    margin-top: 16px;
+    border: 1px solid var(--rule);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    background: #fffdf8;
+    box-shadow: var(--shadow-card);
+  }
+  .canvas-wrap canvas {
+    display: block;
+    width: 100%;
+    cursor: default;
+  }
+  .canvas-wrap canvas.dragging {
+    cursor: grabbing;
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <p class="eyebrow"><a href="../">← Demos</a></p>
+  <h1>Text Around Shapes</h1>
+  <p class="intro">
+    Drag a shape around the canvas and watch text reflow in real-time.
+    Each line is laid out individually using <code>layoutNextLine()</code>,
+    adapting its available width to avoid the shape.
+  </p>
+
+  <div id="toolbar-mount"></div>
+  <div id="stats-mount"></div>
+
+  <div class="canvas-wrap">
+    <canvas id="canvas"></canvas>
+  </div>
+</div>
+
+<script type="module" src="./index.ts"></script>
+</body>
+</html>

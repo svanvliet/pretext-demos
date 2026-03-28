@@ -1,0 +1,19 @@
+{
+  "name": "pretext-demos",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "HOST=${HOST:-127.0.0.1}; PORT=3000; bun demos/index.html demos/*/index.html shared/*.css --host=$HOST:$PORT",
+    "start:watch": "HOST=${HOST:-127.0.0.1}; PORT=3000; bun demos/index.html demos/*/index.html shared/*.css --watch --no-clear-screen --host=$HOST:$PORT",
+    "check": "tsc --noEmit",
+    "test": "bun test"
+  },
+  "dependencies": {
+    "@chenglou/pretext": "^0.0.2"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "typescript": "^5"
+  }
+}

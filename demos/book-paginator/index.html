@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Paginator — Pretext Demos</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <style>
+    #canvas-container {
+      margin-top: 16px;
+      display: flex;
+      justify-content: center;
+    }
+
+    #canvas-container canvas {
+      border-radius: var(--radius-lg);
+      box-shadow:
+        0 2px 8px rgb(54 40 23 / 0.06),
+        0 18px 40px rgb(54 40 23 / 0.10),
+        inset 0 0 0 1px rgb(54 40 23 / 0.06);
+    }
+
+    .page-info {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+      min-width: 100px;
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow"><a href="../">Pretext Demos</a></p>
+    <h1>Book Paginator</h1>
+    <p class="intro">Long-form text paginated into canvas-rendered pages like an ebook reader. Resize the window or adjust font size — text repaginates instantly.</p>
+    <div id="toolbar-mount"></div>
+    <div id="canvas-container">
+      <canvas id="page-canvas"></canvas>
+    </div>
+    <div id="stats-mount"></div>
+  </main>
+  <script type="module" src="./index.ts"></script>
+</body>
+</html>

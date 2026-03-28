@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Virtual List — Pretext Demos</title>
+  <link rel="stylesheet" href="../../shared/styles.css">
+  <style>
+    #list-container {
+      height: min(600px, 70vh);
+      margin-top: 16px;
+      overflow-y: auto;
+      border: 1px solid var(--rule);
+      border-radius: var(--radius-lg);
+      background: var(--panel);
+      box-shadow: var(--shadow-card);
+    }
+
+    .vl-item {
+      padding: 16px;
+      border-bottom: 1px solid var(--rule);
+      font: 15px/1.5 var(--font-sans);
+      color: var(--ink);
+    }
+
+    .vl-item-number {
+      display: block;
+      margin-bottom: 2px;
+      font: 11px/1.2 var(--font-mono);
+      color: var(--muted);
+    }
+
+    .jump-group {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .jump-group input[type="number"] {
+      width: 72px;
+      padding: 4px 8px;
+      border: 1px solid var(--rule);
+      border-radius: 6px;
+      background: white;
+      font: 12px/1.2 var(--font-mono);
+      color: var(--ink);
+    }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <p class="eyebrow"><a href="../">Pretext Demos</a></p>
+    <h1>Virtual List</h1>
+    <p class="intro">10,000 items with variable-height text. Heights predicted by Pretext — only visible items are in the DOM.</p>
+    <div id="toolbar-mount"></div>
+    <div id="stats-mount"></div>
+    <div id="list-container"></div>
+  </main>
+  <script type="module" src="./index.ts"></script>
+</body>
+</html>
