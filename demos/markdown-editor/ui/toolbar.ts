@@ -130,6 +130,10 @@ export class Toolbar {
 
     // Group 5: History
     bar.appendChild(this.buildHistoryGroup())
+    bar.appendChild(this.sep())
+
+    // Group 6: View mode + theme
+    bar.appendChild(this.buildViewGroup())
 
     return bar
   }
@@ -229,6 +233,56 @@ export class Toolbar {
 
     group.appendChild(this.undoBtn)
     group.appendChild(this.redoBtn)
+    return group
+  }
+
+  // ── View mode / theme buttons ──
+
+  private viewModeBtn!: HTMLButtonElement
+  private themeBtn!: HTMLButtonElement
+  private outlineBtn!: HTMLButtonElement
+
+  private buildViewGroup(): HTMLElement {
+    const group = document.createElement('span')
+    group.className = 'ed-toolbar-group'
+
+    this.outlineBtn = document.createElement('button')
+    this.outlineBtn.className = 'ed-toolbar-btn active'
+    this.outlineBtn.textContent = '☰'
+    this.outlineBtn.title = 'Toggle outline'
+    this.outlineBtn.addEventListener('click', () => {
+      this.state.dispatch({ type: 'toggle-outline' })
+      this.outlineBtn.classList.toggle('active')
+    })
+    group.appendChild(this.outlineBtn)
+
+    this.viewModeBtn = document.createElement('button')
+    this.viewModeBtn.className = 'ed-toolbar-btn'
+    this.viewModeBtn.textContent = 'Md'
+    this.viewModeBtn.title = 'Cycle view: WYSIWYG → Source → Split (Cmd+Shift+M)'
+    this.viewModeBtn.addEventListener('click', () => {
+      const modes: Array<'wysiwyg' | 'source' | 'split'> = ['wysiwyg', 'source', 'split']
+      const idx = modes.indexOf(this.state.viewMode)
+      this.state.dispatch({ type: 'set-view-mode', mode: modes[(idx + 1) % 3]! })
+    })
+    group.appendChild(this.viewModeBtn)
+
+    this.themeBtn = document.createElement('button')
+    this.themeBtn.className = 'ed-toolbar-btn'
+    this.themeBtn.textContent = '☀'
+    this.themeBtn.title = 'Toggle dark/light theme'
+    this.themeBtn.addEventListener('click', () => {
+      this.state.dispatch({ type: 'toggle-theme' })
+      this.themeBtn.textContent = this.state.theme === 'dark' ? '🌙' : '☀'
+    })
+    group.appendChild(this.themeBtn)
+
+    // Update view mode label on change
+    this.state.on('view-mode-change', ({ mode }) => {
+      const labels: Record<string, string> = { wysiwyg: 'Md', source: '{ }', split: '⊞' }
+      this.viewModeBtn.textContent = labels[mode] ?? 'Md'
+    })
+
     return group
   }
 

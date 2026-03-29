@@ -30,6 +30,7 @@ export class Editor {
   private body: HTMLElement
   private canvasWrap: HTMLElement
   private canvas: HTMLElement
+  private contentArea: HTMLElement
 
   constructor(container: HTMLElement, initialMarkdown: string) {
     this.state = new EditorState(initialMarkdown)
@@ -60,6 +61,12 @@ export class Editor {
     this.canvas = document.createElement('div')
     this.canvas.className = 'ed-canvas'
     this.canvas.setAttribute('tabindex', '0')
+
+    // Dedicated content area for the renderer — siblings (cursor, textarea, slash menu) stay untouched
+    this.contentArea = document.createElement('div')
+    this.contentArea.className = 'ed-content-area'
+    this.canvas.appendChild(this.contentArea)
+
     this.canvasWrap.appendChild(this.canvas)
     this.body.appendChild(this.canvasWrap)
 
@@ -78,7 +85,7 @@ export class Editor {
 
     // ── Initialize rendering ──
     const editorWidth = this.getEditorWidth()
-    this.renderer = new BlockRenderer(this.canvas, editorWidth)
+    this.renderer = new BlockRenderer(this.contentArea, editorWidth)
     this.cursor = new CursorManager(this.state, this.renderer, this.canvas)
     this.selection = new SelectionManager(this.canvas)
     this.input = new InputHandler(this.state, this.cursor, this.selection, this.renderer, this.canvas)
